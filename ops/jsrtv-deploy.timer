@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll for validated JSR TV releases
+
+[Timer]
+OnStartupSec=15s
+OnUnitInactiveSec=30s
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target
