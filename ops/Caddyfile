@@ -1,0 +1,46 @@
+{
+	servers {
+		protocols h1 h2
+	}
+}
+
+(site) {
+	root * /srv/current
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Cross-Origin-Resource-Policy same-origin
+		Content-Security-Policy "default-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+	}
+	@viewer {
+		method GET HEAD
+		path /api/live /hls.min.js /stream/live.m3u8 /stream/*.ts
+	}
+	handle @viewer {
+		reverse_proxy unix//run/jsrtv/watch.sock {
+			header_up Host jsrtv.org
+			header_down -Content-Security-Policy
+			header_down -Cross-Origin-Resource-Policy
+			header_down -Referrer-Policy
+			header_down -X-Content-Type-Options
+		}
+	}
+	handle {
+		encode gzip zstd
+		file_server
+	}
+}
+
+jsrtv.org {
+	import site
+}
+
+www.jsrtv.org {
+	redir https://jsrtv.org{uri} permanent
+}
+
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	import site
+}

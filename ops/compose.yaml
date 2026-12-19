@@ -1,0 +1,48 @@
+services:
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ['no-new-privileges:true']
+    ports:
+      - '${SITE_IP:?Set SITE_IP}:80:80/tcp'
+      - '${SITE_IP:?Set SITE_IP}:443:443/tcp'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+      - ./runtime/viewer:/run/jsrtv:ro
+      - data:/data
+      - config:/config
+    tmpfs: [/tmp]
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8080/ | grep -q "Watch live" && wget -qO- http://127.0.0.1:8080/about/ | grep -q 6000081526']
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+  broadcast:
+    build:
+      context: ./backend
+      dockerfile: ops/Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    environment:
+      JSRTV_EDGE: '1'
+      HDHOMERUN_HOST: ${HDHOMERUN_HOST:?Set HDHOMERUN_HOST}
+      JSRTV_VIEWER_ALIAS: ${JSRTV_VIEWER_ALIAS:-}
+    volumes:
+      - ./runtime:/app/.runtime
+      - ./runtime/viewer:/app/run
+    tmpfs: [/tmp]
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', '--max-time', '4', '--unix-socket', '/app/run/watch.sock', 'http://jsrtv.org/api/live']
+      interval: 30s
+      timeout: 6s
+      start_period: 30s
+volumes:
+  data:
+  config:

@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earth from orbit · JSR TV</title><link rel="stylesheet" href="./style.css"><body><header><a class="brand" href="./"><i></i>JSR<span>TV</span></a><nav><a href="./" aria-current="page">Watch live</a><a href="./about/" >About</a></nav></header><main><iframe title="NASA: Live views of Earth from the International Space Station" src="https://www.youtube.com/embed/-7rurBIgjgw?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><section><b>● LIVE</b><div><h1>Earth from orbit</h1><a href="https://www.youtube.com/watch?v=-7rurBIgjgw">NASA · International Space Station ↗</a></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
+  <title>Watch live · JSR TV</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/hls.min.js"></script>
+  <script type="module" src="/watch.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/" aria-label="JSR TV home"><i></i>JSR<span>TV</span></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Watch live</a>
+      <a href="/schedule/">Schedule</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main class="watch">
+    <div>
+      <div class="screen">
+        <video id="video" controls playsinline muted autoplay aria-label="JSR TV live broadcast"></video>
+        <div id="message" role="status">Connecting to JSR TV…</div>
+        <noscript>Enable JavaScript for live TV and the schedule.</noscript>
+      </div>
+      <section class="now" aria-live="polite">
+        <div class="station"><span id="signal">Tuning in</span><span id="station">Austin, TX</span></div>
+        <h1 id="title">Local television</h1>
+        <p id="time"></p>
+      </section>
+    </div>
+    <aside class="lineup">
+      <div class="heading"><h2>Up next</h2><span class="zone">Central time</span></div>
+      <div id="games"><p>Checking the schedule…</p></div>
+      <p id="note" hidden></p>
+      <a href="/schedule/" class="more">Full schedule <span aria-hidden="true">→</span></a>
+    </aside>
+  </main>
+  <footer>JSR Broadcasting <span>Austin, Texas</span></footer>
+</body>
+</html>

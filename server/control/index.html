@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
+  <title>Control room · JSR TV</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/control/panel.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/" aria-label="JSR TV home"><i></i>JSR<span>TV</span></a>
+    <nav aria-label="Main">
+      <a href="/">Watch live</a>
+      <a href="/schedule/">Schedule</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main class="reading control">
+    <div class="eyebrow">Local controls &nbsp; / &nbsp; Tuner 1</div>
+    <h1>Control room</h1>
+    <p id="mode" role="status">Checking the broadcast…</p>
+    <p id="detail"></p>
+    <form>
+      <fieldset>
+        <legend>Choose what everyone sees</legend>
+        <div id="channels"></div>
+      </fieldset>
+      <p>Choosing a station pauses the sports schedule until you select Automatic again. Tuner 0 stays available for personal viewing.</p>
+      <button type="submit" disabled>Apply change</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+  <footer>JSR Broadcasting <span>Austin, Texas</span></footer>
+</body>
+</html>

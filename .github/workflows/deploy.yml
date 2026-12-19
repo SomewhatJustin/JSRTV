@@ -15,7 +15,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: python3 ops/check.py site
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: check
@@ -35,12 +39,23 @@ jobs:
         run: |
           for i in {1..24}; do
             if [ "$(curl -fsS --max-time 6 "https://jsrtv.org/revision.txt?sha=$GITHUB_SHA&try=$i")" = "$GITHUB_SHA" ]; then
-              for path in / /about/ /style.css; do
+              for path in / /about/ /schedule/ /style.css /schedule.js /watch.js /mark.svg /austin.svg; do
                 file="site$path"
                 if [[ "$path" == */ ]]; then file+=index.html; fi
                 curl -fsS --max-time 15 "https://jsrtv.org$path" | cmp - "$file"
               done
-              echo "Verified $GITHUB_SHA on https://jsrtv.org"
+              curl -fsS --max-time 15 https://jsrtv.org/hls.min.js -o /dev/null
+              test "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' https://jsrtv.org/api/control)" = 404
+              if ! curl -fsS --max-time 10 https://jsrtv.org/api/live | jq -e '.status == "ready" and (.plan | type == "array")' >/dev/null; then
+                sleep 8
+                continue
+              fi
+              curl -fsS --max-time 10 https://jsrtv.org/stream/live.m3u8 -o "$RUNNER_TEMP/live.m3u8"
+              segment=$(grep -E '^[0-9]+\.ts$' "$RUNNER_TEMP/live.m3u8" | tail -1)
+              test -n "$segment"
+              curl -fsS --max-time 15 "https://jsrtv.org/stream/$segment" -o "$RUNNER_TEMP/check.ts"
+              test -s "$RUNNER_TEMP/check.ts"
+              echo "Verified $GITHUB_SHA and live stream on https://jsrtv.org"
               exit 0
             fi
             sleep 8

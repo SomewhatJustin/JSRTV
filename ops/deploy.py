@@ -51,7 +51,8 @@ def deploy():
     switch(target)
     try:
         for path, file in [('/', 'index.html'), ('/about/', 'about/index.html'),
-                           ('/style.css', 'style.css'), ('/revision.txt', 'revision.txt')]:
+                           ('/schedule/', 'schedule/index.html'), ('/schedule.js', 'schedule.js'),
+                           ('/watch.js', 'watch.js'), ('/style.css', 'style.css'), ('/revision.txt', 'revision.txt')]:
             body = subprocess.check_output(['curl', '-fsS', '--max-time', '5', '--resolve',
                 'jsrtv.org:443:' + os.environ['SITE_IP'], 'https://jsrtv.org' + path])
             if body != (dest / file).read_bytes():
