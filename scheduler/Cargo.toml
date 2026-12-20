@@ -1,0 +1,13 @@
+[package]
+name = "jsrtv-scheduler"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+antenna-core = { git = "https://github.com/SomewhatJustin/antenna-sports.git", rev = "a4def70ecd32713b24d1040108b4ea485b939986" }
+anyhow = "1"
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }

@@ -1,0 +1,15 @@
+[workspace]
+members = ["media", "scheduler"]
+resolver = "3"
+
+[package]
+name = "jsrtv"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+jsrtv-media = { path = "media" }
+jsrtv-scheduler = { path = "scheduler" }
+tokio = { version = "1", features = ["full"] }
